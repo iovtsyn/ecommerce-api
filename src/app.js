@@ -4,6 +4,7 @@ const morgan = require('morgan');
 require('dotenv').config();
 
 const pool = require('./config/db');
+const authRoutes = require('./routes/authRoutes');
 
 const app = express();
 
@@ -30,5 +31,7 @@ app.get('/api/test-db', async (req, res) => {
     });
   }
 });
+
+app.use('/api/auth', authRoutes);
 
 module.exports = app;
