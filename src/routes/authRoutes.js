@@ -1,6 +1,12 @@
 const express = require('express');
 const router = express.Router();
+
 const { registerUser, loginUser } = require('../controllers/authController');
+const validateRequest = require('../middleware/validationMiddleware');
+const {
+  registerValidator,
+  loginValidator,
+} = require('../validators/authValidators');
 
 /**
  * @swagger
@@ -37,7 +43,8 @@ const { registerUser, loginUser } = require('../controllers/authController');
  *         description: User already exists
  */
 
-router.post('/register', registerUser);
+router.post('/register', registerValidator, validateRequest, registerUser);
+
 
 /**
  * @swagger
@@ -70,6 +77,7 @@ router.post('/register', registerUser);
  *         description: Invalid email or password
  */
 
-router.post('/login', loginUser);
+
+router.post('/login', loginValidator, validateRequest, loginUser);
 
 module.exports = router;
