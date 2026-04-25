@@ -10,6 +10,13 @@ const {
   checkoutCart,
 } = require('../controllers/cartController');
 
+const validateRequest = require('../middleware/validationMiddleware');
+const {
+  addCartItemValidator,
+  updateCartItemValidator,
+  cartItemIdValidator,
+} = require('../validators/cartValidators');
+
 /**
  * @swagger
  * /api/cart:
@@ -44,11 +51,29 @@ router.get('/', authMiddleware, getCart);
  *       404:
  *         description: Product not found
  */
-router.post('/items', authMiddleware, addItemToCart);
+router.post(
+  '/items',
+  authMiddleware,
+  addCartItemValidator,
+  validateRequest,
+  addItemToCart
+);
 
 
-router.put('/items/:itemId', authMiddleware, updateCartItem);
-router.delete('/items/:itemId', authMiddleware, removeCartItem);
+router.put(
+  '/items/:itemId',
+  authMiddleware,
+  updateCartItemValidator,
+  validateRequest,
+  updateCartItem
+);
+router.delete(
+  '/items/:itemId',
+  authMiddleware,
+  cartItemIdValidator,
+  validateRequest,
+  removeCartItem
+);
 router.delete('/', authMiddleware, clearCart);
 
 /**
