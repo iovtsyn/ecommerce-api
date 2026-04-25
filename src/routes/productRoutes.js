@@ -8,6 +8,13 @@ const {
   deleteProduct,
 } = require('../controllers/productController');
 
+const validateRequest = require('../middleware/validationMiddleware');
+const {
+  productIdValidator,
+  createProductValidator,
+  updateProductValidator,
+} = require('../validators/productValidators');
+
 /**
  * @swagger
  * /api/products:
@@ -38,7 +45,7 @@ router.get('/', getAllProducts);
  *       404:
  *         description: Product not found
  */
-router.get('/:id', getProductById);
+router.get('/:id', productIdValidator, validateRequest, getProductById);
 
 /**
  * @swagger
@@ -75,7 +82,7 @@ router.get('/:id', getProductById);
  *       400:
  *         description: Missing required fields
  */
-router.post('/', createProduct);
+router.post('/', createProductValidator, validateRequest, createProduct);
 
 /**
  * @swagger
@@ -95,7 +102,7 @@ router.post('/', createProduct);
  *       404:
  *         description: Product not found
  */
-router.put('/:id', updateProduct);
+router.put('/:id', productIdValidator, updateProductValidator, validateRequest, updateProduct);
 
 /**
  * @swagger
@@ -115,6 +122,6 @@ router.put('/:id', updateProduct);
  *       404:
  *         description: Product not found
  */
-router.delete('/:id', deleteProduct);
+router.delete('/:id', productIdValidator, validateRequest, deleteProduct);
 
 module.exports = router;
